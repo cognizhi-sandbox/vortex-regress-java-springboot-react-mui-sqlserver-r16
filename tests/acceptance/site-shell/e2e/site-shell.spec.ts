@@ -75,15 +75,46 @@ test("[CGNZ93-C-0003] page content renders inside the shared header, navigation 
     const main = page.getByRole("main");
     await expect(main).toBeVisible();
     await expect(main.getByRole("banner")).toHaveCount(0);
+    await expect(main.getByRole("navigation")).toHaveCount(0);
     await expect(main.getByRole("contentinfo")).toHaveCount(0);
-    // the content region holds the page, and it sits between header and footer
-    const box = async (loc: ReturnType<Page["locator"]>) => (await loc.boundingBox())?.y ?? NaN;
-    const header = await box(page.getByRole("banner"));
-    const content = await box(main);
-    const footer = await box(page.getByRole("contentinfo"));
-    expect(header).toBeLessThanOrEqual(content);
-    expect(content).toBeLessThan(footer);
+    // the shell frames the page: header and navigation precede the content slot, the footer follows it
+    const order = await page.evaluate(() => {
+      const q = (s: string) => document.querySelector(s);
+      const header = q("header, [role=banner]");
+      const nav = q("nav, [role=navigation]");
+      const content = q("main, [role=main]");
+      const footer = q("footer, [role=contentinfo]");
+      const before = (x: Element | null, y: Element | null) =>
+        !!x && !!y && !!(x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return {
+        header: before(header, content),
+        nav: before(nav, content),
+        footer: before(content, footer),
+        contentInsideFrame: !!content && !header?.contains(content) && !footer?.contains(content),
+      };
+    });
+    expect(order).toEqual({ header: true, nav: true, footer: true, contentInsideFrame: true });
   }
+});
+
+// case: CGNZ93-C-0003@v1
+test("[CGNZ93-C-0003] the shell stays mounted while the page content inside it changes", async ({
+  page,
+}) => {
+  await signIn(page);
+  await page.goto("/");
+  // mark the shared header and footer; a shell that remounts per page would lose the marks
+  await page.evaluate(() => {
+    document.querySelector("header, [role=banner]")?.setAttribute("data-shell-mark", "1");
+    document.querySelector("footer, [role=contentinfo]")?.setAttribute("data-shell-mark", "1");
+  });
+  const content = page.getByRole("main");
+  const landing = await content.innerText();
+  await content.getByRole("link", { name: RECORD }).click();
+  await expect(page).not.toHaveURL(/\/$/);
+  await expect(page.getByRole("main")).not.toHaveText(landing);
+  await expect(page.getByRole("banner")).toHaveAttribute("data-shell-mark", "1");
+  await expect(page.getByRole("contentinfo")).toHaveAttribute("data-shell-mark", "1");
 });
 
 const isApiData = (url: URL) => url.pathname.includes("/api/") && !/auth-config|\/me$/.test(url.pathname);
@@ -95,7 +126,13 @@ test("[CGNZ93-C-0004] a page with no data renders the shared empty frame", async
     route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
   );
   await openAreaFromLanding(page, REVIEW);
-  await expect(page.getByText(/no .+|nothing to (show|see)|empty/i).first()).toBeVisible();
+  const frame = page
+    .getByRole("main")
+    .locator('[data-testid="empty-frame"], [role="status"]')
+    .filter({ hasText: /no .+|nothing to (show|see)|empty/i });
+  await expect(frame).toHaveCount(1);
+  await expect(frame).toBeVisible();
+  await expect(page.getByRole("banner")).toBeVisible();
   await expect(page.getByRole("button", { name: /retry/i })).toHaveCount(0);
   await expect(page.getByRole("grid")).toHaveCount(0);
 });

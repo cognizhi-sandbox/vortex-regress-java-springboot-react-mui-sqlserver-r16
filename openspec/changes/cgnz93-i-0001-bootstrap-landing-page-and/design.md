@@ -59,3 +59,15 @@ Each decision below limits later work, so each is recorded as an architecture de
 
 - React 19.3.1, React Router 8.5.3, MUI 9.6.0 themed from `design/tokens.mui.json`, TanStack Query 5.108.7 for server state, TypeScript 7.0.2.
 - oidc-client-ts 3.5.0 and react-oidc-context 3.3.1 for sign-in; Vitest 5.1.2 and Testing Library 16.3.3 for the shell tests.
+
+## Spec discrepancies
+
+- Template shell is a top AppBar; the design guide and mockups (CGNZ93-MCK-3/4) call for a 240px left rail. The brief says follow the guide, so CGNZ93-T-0002 replaces the bar with header + rail + footer. The spec itself is unchanged.
+- Test case CGNZ93-C-0002 opens "the record page and the review page", which later capabilities build. Until they land, CGNZ93-T-0002 supplies placeholder routes `/record` and `/review` so the links work and the case can pass; those capabilities replace the placeholder bodies.
+- The template's `HomePage` fetches a sample user; the brief requires a landing page with no personal data, so it is removed.
+- ARCHITECTURE.md still lists "PostgreSQL 16 or SQL Server 2022"; the approved system design is SQL Server. Not touched by this sprint (outside the shell's scope).
+
+## Phases
+
+- Test harness: Vitest + Testing Library (shell landmarks, frames, landing links) and a Playwright spec (`e2e/shell.spec.ts`), all in the single FEATURE.
+- CI: none needed. `.github/workflows/ci.yml` already runs on pushes and PRs to `vortex/**`.

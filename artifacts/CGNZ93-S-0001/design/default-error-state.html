@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Time entries</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#1E5AA8;--pl:#E8F0FB;--pd:#163F78;--t1:#1C2430;--t2:#5A6473;--dv:#E3E7ED;--bg:#F6F8FB;--err:#C62828;--errl:#FDECEA}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--t1);background:var(--bg);line-height:1.5}
+.mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid transparent}
+.btn-primary{background:var(--p);color:#fff}.btn-primary:hover{background:var(--pd)}
+.btn-ghost{background:transparent;color:var(--t2)}.btn-ghost:hover{background:#EEF1F5;color:var(--t1)}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card{background:#fff;border:1px solid var(--dv);border-radius:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-weight:600;background:var(--pl);color:var(--pd)}
+.badge i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.app{display:flex;height:900px}
+.rail{width:240px;flex:none;background:#fff;border-right:1px solid var(--dv);display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;height:64px;padding:0 20px;border-bottom:1px solid var(--dv);font-weight:700;font-size:16px}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--p);color:#fff;display:grid;place-items:center}.logo .ico{width:16px;height:16px;stroke-width:2.2}
+.nav{padding:16px 12px 0}.nav h6{font-size:12px;font-weight:600;color:var(--t2);padding:0 8px 6px}
+.nav a{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:8px;color:var(--t2);font-weight:500;margin-bottom:2px}
+.nav a:hover{background:#F1F4F8;color:var(--t1)}.nav a[aria-current]{background:var(--pl);color:var(--pd);font-weight:600}
+.me{margin-top:auto;border-top:1px solid var(--dv);padding:12px;display:flex;align-items:center;gap:10px}
+.av{width:32px;height:32px;border-radius:50%;background:#DCE6F3;color:var(--pd);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.content{flex:1;overflow:auto;padding:24px 32px 0;display:flex;flex-direction:column}
+.inner{width:100%;max-width:1104px;margin:0 auto;flex:1}
+.ph{margin-bottom:24px}.ph h1{font-size:24px;font-weight:600;line-height:1.3}.ph p{color:var(--t2);margin-top:4px}
+.foot{max-width:1104px;width:100%;margin:32px auto 0;border-top:1px solid var(--dv);padding:16px 0 20px;display:flex;justify-content:space-between;color:var(--t2);font-size:12px}
+.frame{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px}
+.halo{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px}.halo .ico{width:28px;height:28px}
+.frame h2{font-size:18px;font-weight:600;margin-bottom:6px}.frame p{color:var(--t2);max-width:420px;margin-bottom:20px}
+.rid{color:var(--t1);background:#EEF1F5;padding:2px 6px;border-radius:4px;user-select:all}
+</style></head><body>
+<div class="app">
+<aside class="rail" aria-label="Main navigation">
+ <a class="brand" href="#" data-goto="Landing page"><span class="logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Time entries</a>
+ <nav class="nav"><h6>Workspace</h6>
+  <a href="#" data-goto="Landing page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Home</a>
+  <a href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/><path d="M15 16l1.5 1.5L20 14"/></svg>Record a time entry</a>
+  <a href="#" data-goto="Empty state" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>Review entries</a>
+ </nav>
+ <div class="me"><span class="av">DW</span><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px;line-height:1.2">Dana Whitfield</div><span class="badge" style="height:18px;padding:0 8px;font-size:11px;margin-top:3px"><i></i>Admin</span></div>
+ <button class="btn btn-ghost" style="width:36px;padding:0;justify-content:center" aria-label="Sign out" title="Sign out"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg></button></div>
+</aside>
+<div class="content"><div class="inner">
+ <div class="ph"><h1>Review entries</h1><p>Your entries, newest first, with total hours per day.</p></div>
+ <div class="card"><div class="frame" role="alert">
+  <div class="halo" style="background:var(--errl);color:var(--err)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></div>
+  <h2>We couldn't load your entries</h2>
+  <p>Something went wrong on our side. Your saved entries are safe — try again in a moment.</p>
+  <button class="btn btn-primary" data-goto="Site shell"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>Try again</button>
+  <div style="margin-top:20px;font-size:12px;color:var(--t2)">If it keeps happening, quote request ID<br><span class="mono rid">c3f1a9e2-7b4d-4e0a-9d61-58e2b7a01f3c</span></div>
+ </div></div>
+</div>
+<footer class="foot"><span>Time entries · Signed in with Microsoft Entra ID</span><span>Time entries is for recording and reviewing hours worked.</span></footer></div>
+</div></body></html>

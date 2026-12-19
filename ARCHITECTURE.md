@@ -54,3 +54,13 @@ served carries its `trace.id` (`TraceIdFilter`: the caller's `traceparent` trace
 one, answered in `X-Trace-Id`). The image serves the built frontend; a path under `assets/` or with
 a dot is a file, any other path not under `/api`, `/actuator` or `/v3` loads the page
 (`SpaController`).
+
+## Key Decisions
+
+Authored in change `cgnz93-i-0001-bootstrap-landing-page-and` (design.md); each binds later capabilities.
+
+- **D-SHELL-1 One shell.** Every page renders inside one layout with header, navigation and footer; a capability adds content, never its own chrome. Keeps layout changes in one place.
+- **D-SHELL-2 One navigation.** The global navigation lists every primary area and always links to the landing page; a new primary area adds one entry there, not a second menu.
+- **D-SHELL-3 Shared states.** Empty, error (with retry) and loading frames are shell components every page reuses, so wording and behaviour match and one failing part does not take the page down.
+- **D-SHELL-4 Existing boilerplate wins.** Extend the repository's scaffold; never scaffold again or add a deployable the system design does not list.
+- **D-SHELL-5 Sign-in only where required.** Here sign-in goes through the OpenID Connect provider and the server, never the frame, decides what a role may reach.

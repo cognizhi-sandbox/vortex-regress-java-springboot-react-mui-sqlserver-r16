@@ -23,10 +23,10 @@
 ## Rules this capability touches
 
 - ACC-002: role checks on the server with `@PreAuthorize`.
-- ACC-003: locking a week writes an audit record (locked_by, locked_at).
+- ACC-003, SEC-112: locking a week writes an audit record (locked_by, locked_at, week, action) to an append-only `lock_audit` table, one new row for every lock and unlock action. The record is written in the same transaction as the lock change, by the service method that performs it, so no code path can lock a week without it. The application's database account has INSERT and SELECT only on `lock_audit`, with no UPDATE or DELETE, and a trigger in `db/objects.sql` rejects any update or delete. The `locked_week` row is current state only and is not the audit trail. Each audit record is also written to the log stream of the platform (standard output, JSON lines) as an identifier-only entry.
 - API-104: entry list is paged with a maximum page size.
 - API-106, AVL-002, ARC-105: Holidays timeout and error mapping set once in `HolidaysClient`.
-- DATA-102: view and procedure are committed in `db/objects.sql`.
+- DATA-102: view, procedure, and the `lock_audit` table and its trigger are committed in `db/objects.sql` and the regenerated schema.
 
 ## Target design
 

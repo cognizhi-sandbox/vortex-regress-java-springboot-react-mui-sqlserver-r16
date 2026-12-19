@@ -14,9 +14,10 @@
 
 ## Interfaces
 
-- Provided: `POST /api/time-entries`; rejections are RFC 9457 problem details naming the rule (hours range, future date, locked week).
-- Consumed: notification.v1 `POST /v1/notifications`.
-- Observability: Actuator health; Micrometer `Counter` `time_entries_saved` increments per save (visible at `/actuator/prometheus`); one SLF4J log line per save.
+- Provided: `POST /api/time-entries`. It accepts an `Idempotency-Key` header, stores the key with the result, and returns the stored result when the key is repeated, so a repeated request creates no second entry. Every rejection is an RFC 9457 problem details body naming the rule (hours range, future date, locked week). Each problem-details body has a `requestId` member equal to the request id in the log lines of that request. No stack trace or internal name appears in it.
+- Consumed: notification.v1 `POST /v1/notifications`. The timeout, retry rule and error mapping for this call are set once, in `NotificationClient`. Every call carries the request id in an `X-Request-Id` header.
+- Request identifier: the first filter in the chain assigns every request an id (it keeps a valid `X-Request-Id` sent by the caller, otherwise it generates one), puts it in the logging context (MDC), sends it on `NotificationClient` calls, includes it in problem details, and returns it in the `X-Request-Id` response header.
+- Observability: Actuator health; Micrometer `Counter` `time_entries_saved` increments per save (visible at `/actuator/prometheus`); one structured SLF4J log line per save, carrying the request id from the MDC.
 - Performance: the Notification call has a short timeout so a save answers within one second.
 
 ## Rules this capability touches

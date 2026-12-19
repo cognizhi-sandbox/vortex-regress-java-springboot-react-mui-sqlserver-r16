@@ -6,7 +6,11 @@ import { EmptyFrame, ErrorFrame, LoadingFrame } from "./StateFrames";
 describe("StateFrames", () => {
   it("[CGNZ93-C-0004] renders the shared empty frame with its title, message and action", () => {
     render(
-      <EmptyFrame title="No entries yet" message="Record some hours." action={<button>Go</button>} />,
+      <EmptyFrame
+        title="No entries yet"
+        message="Record some hours."
+        action={<button>Go</button>}
+      />,
     );
     expect(screen.getByTestId("empty-frame")).toBeDefined();
     expect(screen.getByRole("heading", { name: "No entries yet" })).toBeDefined();

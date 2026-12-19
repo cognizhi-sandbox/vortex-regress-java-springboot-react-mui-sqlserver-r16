@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import { Link } from "react-router";
@@ -26,13 +27,31 @@ const AREAS = [
 export function LandingPage() {
   return (
     <>
-      <Box sx={{ mb: 3 }}>
-        <Typography variant="h1" sx={{ fontSize: "1.5rem", lineHeight: 1.3 }}>
-          Welcome to Time entries
-        </Typography>
-        <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-          Record the hours you work and review them day by day.
-        </Typography>
+      <Box
+        sx={{
+          mb: 3,
+          display: "flex",
+          alignItems: "flex-start",
+          justifyContent: "space-between",
+          gap: 3,
+        }}
+      >
+        <Box>
+          <Typography variant="h1" sx={{ fontSize: "1.5rem", lineHeight: 1.3 }}>
+            Welcome to Time entries
+          </Typography>
+          <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+            Record the hours you work and review them day by day.
+          </Typography>
+        </Box>
+        <Button
+          component={Link}
+          to="/record"
+          variant="contained"
+          sx={{ textTransform: "none", flex: "none" }}
+        >
+          Record entry
+        </Button>
       </Box>
       <Box sx={{ display: "grid", gap: 3, gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" } }}>
         {AREAS.map((area) => (

@@ -59,7 +59,7 @@ function Frame({
           {icon}
         </SvgIcon>
       </Box>
-      <Typography variant="h2" sx={{ fontSize: "1.25rem" }}>
+      <Typography variant="h2" sx={{ fontSize: "1.125rem" }}>
         {title}
       </Typography>
       <Typography color="text.secondary" sx={{ maxWidth: 440 }}>

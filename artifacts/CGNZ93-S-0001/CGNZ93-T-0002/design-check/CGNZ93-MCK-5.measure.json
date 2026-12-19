@@ -1,0 +1,111 @@
+{
+  "key": "CGNZ93-MCK-5",
+  "mockup": "artifacts/CGNZ93-S-0001/design/default-empty-state.html",
+  "url": "http://localhost:5190/review",
+  "width": 1440,
+  "at": "2026-12-19T15:56:03.900Z",
+  "pixelDifference": 0.0133,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "239x64",
+      "built": "125x28"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "0,0",
+      "built": "20,18"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "span at 12,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Dana Whitfield",
+      "mockup": "div at 54,851"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 54,870"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 191,852"
+    },
+    {
+      "kind": "style",
+      "text": "Your entries, newest first, with total hours per day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "No entries yet",
+      "prop": "box",
+      "mockup": "110x27",
+      "built": "110x22"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you worked on a date and they'll appear here, newest first, with your hours per day charted.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you worked on a date and they'll appear here, newest first, with your hours per day charted.",
+      "prop": "box",
+      "mockup": "420x42",
+      "built": "440x42"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you worked on a date and they'll appear here, newest first, with your hours per day charted.",
+      "prop": "position",
+      "mockup": "630,266",
+      "built": "620,271"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "box",
+      "mockup": "139x36",
+      "built": "109x37"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "position",
+      "mockup": "771,328",
+      "built": "786,333"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 12,857"
+    }
+  ]
+}

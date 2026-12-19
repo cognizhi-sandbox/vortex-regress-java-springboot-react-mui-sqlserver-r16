@@ -1,0 +1,182 @@
+{
+  "key": "CGNZ93-MCK-1",
+  "mockup": "artifacts/CGNZ93-S-0001/design/default-landing-page.html",
+  "url": "http://localhost:5190/",
+  "width": 1440,
+  "at": "2026-12-19T15:55:57.412Z",
+  "pixelDifference": 0.0271,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "239x64",
+      "built": "125x28"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "0,0",
+      "built": "20,18"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "span at 12,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Dana Whitfield",
+      "mockup": "div at 54,851"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 54,870"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 191,852"
+    },
+    {
+      "kind": "missing",
+      "text": "Good morning, Dana",
+      "mockup": "h1 at 288,24"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you work and review them day by day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "box",
+      "mockup": "139x36",
+      "built": "109x37"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "position",
+      "mockup": "1253,24",
+      "built": "1283,24"
+    },
+    {
+      "kind": "style",
+      "text": "Log the hours you worked on a date, with a short note. You can record more than one entry for the same day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "Date",
+      "mockup": "li at 313,274"
+    },
+    {
+      "kind": "missing",
+      "text": "·",
+      "mockup": "li at 354,274"
+    },
+    {
+      "kind": "missing",
+      "text": "Hours, up to 24",
+      "mockup": "li at 373,274"
+    },
+    {
+      "kind": "missing",
+      "text": "Note",
+      "mockup": "li at 490,274"
+    },
+    {
+      "kind": "style",
+      "text": "See your entries newest first in a sortable table, with total hours per day charted and public holidays marked.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "Sortable table",
+      "mockup": "li at 877,274"
+    },
+    {
+      "kind": "missing",
+      "text": "Hours per day",
+      "mockup": "li at 985,274"
+    },
+    {
+      "kind": "missing",
+      "text": "Public holidays",
+      "mockup": "li at 1093,274"
+    },
+    {
+      "kind": "missing",
+      "text": "You can also switch the table to Everyone's entries and lock a week so no entry in it can be added or changed. Both are on Review entries.",
+      "mockup": "div at 389,399"
+    },
+    {
+      "kind": "missing",
+      "text": "Everyone's entries",
+      "mockup": "b at 590,401"
+    },
+    {
+      "kind": "missing",
+      "text": "lock a week",
+      "mockup": "b at 733,401"
+    },
+    {
+      "kind": "missing",
+      "text": "Go to Review entries",
+      "mockup": "a at 1211,402"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 12,857"
+    },
+    {
+      "kind": "extra",
+      "text": "Welcome to Time entries",
+      "built": "h1 at 288,24"
+    },
+    {
+      "kind": "extra",
+      "text": "Date · Hours, up to 24 · Note",
+      "built": "span at 313,265"
+    },
+    {
+      "kind": "extra",
+      "text": "Record entry →",
+      "built": "p at 313,297"
+    },
+    {
+      "kind": "extra",
+      "text": "Sortable table · Hours per day · Public holidays",
+      "built": "span at 877,265"
+    },
+    {
+      "kind": "extra",
+      "text": "Review entries →",
+      "built": "p at 877,297"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "key": "CGNZ93-MCK-2",
+  "mockup": "artifacts/CGNZ93-S-0001/design/mobile-landing-page-mobile.html",
+  "url": "http://localhost:5190/",
+  "width": 390,
+  "at": "2026-12-19T15:55:59.012Z",
+  "pixelDifference": 0.1545,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 948
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "308x28",
+      "built": "125x28"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "button at 334,4"
+    },
+    {
+      "kind": "missing",
+      "text": "Good morning, Dana",
+      "mockup": "h1 at 16,76"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you work and review them day by day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you work and review them day by day.",
+      "prop": "box",
+      "mockup": "358x45",
+      "built": "225x42"
+    },
+    {
+      "kind": "style",
+      "text": "Record the hours you work and review them day by day.",
+      "prop": "position",
+      "mockup": "16,109",
+      "built": "16,146"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "box",
+      "mockup": "358x48",
+      "built": "109x37"
+    },
+    {
+      "kind": "style",
+      "text": "Record entry",
+      "prop": "position",
+      "mockup": "16,174",
+      "built": "265,80"
+    },
+    {
+      "kind": "missing",
+      "text": "Record a time entry Log the hours you worked on a date, with a short note.",
+      "mockup": "a at 16,242"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "size",
+      "mockup": "16px",
+      "built": "18px"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "box",
+      "mockup": "236x24",
+      "built": "308x22"
+    },
+    {
+      "kind": "style",
+      "text": "Record a time entry",
+      "prop": "position",
+      "mockup": "87,259",
+      "built": "41,293"
+    },
+    {
+      "kind": "missing",
+      "text": "Log the hours you worked on a date, with a short note.",
+      "mockup": "p at 87,285"
+    },
+    {
+      "kind": "missing",
+      "text": "Review entries Your entries newest first, with hours per day and public holidays marked.",
+      "mockup": "a at 16,356"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "size",
+      "mockup": "16px",
+      "built": "18px"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "box",
+      "mockup": "236x24",
+      "built": "308x22"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "position",
+      "mockup": "87,373",
+      "built": "41,585"
+    },
+    {
+      "kind": "missing",
+      "text": "Your entries newest first, with hours per day and public holidays marked.",
+      "mockup": "p at 87,399"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 33,486"
+    },
+    {
+      "kind": "missing",
+      "text": "You can also view Everyone's entries and lock a week from Review entries.",
+      "mockup": "p at 33,516"
+    },
+    {
+      "kind": "missing",
+      "text": "Everyone's entries",
+      "mockup": "b at 147,518"
+    },
+    {
+      "kind": "missing",
+      "text": "lock a week",
+      "mockup": "b at 33,518"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "prop": "box",
+      "mockup": "358x51",
+      "built": "246x18"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "16,729",
+      "built": "16,820"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "position",
+      "mockup": "0,781",
+      "built": "0,837"
+    },
+    {
+      "kind": "style",
+      "text": "Record",
+      "prop": "position",
+      "mockup": "130,781",
+      "built": "130,837"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "position",
+      "mockup": "260,781",
+      "built": "260,837"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 318,12"
+    },
+    {
+      "kind": "extra",
+      "text": "Welcome to Time entries",
+      "built": "h1 at 16,80"
+    },
+    {
+      "kind": "extra",
+      "text": "Log the hours you worked on a date, with a short note. You can record more than one entry for the same day.",
+      "built": "p at 41,319"
+    },
+    {
+      "kind": "extra",
+      "text": "Date · Hours, up to 24 · Note",
+      "built": "span at 41,394"
+    },
+    {
+      "kind": "extra",
+      "text": "Record entry →",
+      "built": "p at 41,426"
+    },
+    {
+      "kind": "extra",
+      "text": "See your entries newest first in a sortable table, with total hours per day charted and public holidays marked.",
+      "built": "p at 41,610"
+    },
+    {
+      "kind": "extra",
+      "text": "Sortable table · Hours per day · Public holidays",
+      "built": "span at 41,685"
+    },
+    {
+      "kind": "extra",
+      "text": "Review entries →",
+      "built": "p at 41,717"
+    },
+    {
+      "kind": "extra",
+      "text": "Time entries is for recording and reviewing hours worked.",
+      "built": "span at 16,846"
+    }
+  ]
+}

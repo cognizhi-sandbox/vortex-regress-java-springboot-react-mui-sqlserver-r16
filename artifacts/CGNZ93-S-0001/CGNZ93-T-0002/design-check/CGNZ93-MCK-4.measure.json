@@ -1,0 +1,152 @@
+{
+  "key": "CGNZ93-MCK-4",
+  "mockup": "artifacts/CGNZ93-S-0001/design/mobile-site-shell-mobile.html",
+  "url": "http://localhost:5190/record",
+  "width": 390,
+  "at": "2026-12-19T15:56:02.260Z",
+  "pixelDifference": 0.0471,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "308x28",
+      "built": "125x28"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "button at 334,4"
+    },
+    {
+      "kind": "missing",
+      "text": "Review entries",
+      "mockup": "h1 at 16,76"
+    },
+    {
+      "kind": "missing",
+      "text": "Your entries, newest first.",
+      "mockup": "p at 16,109"
+    },
+    {
+      "kind": "missing",
+      "text": "Loading your entries…",
+      "mockup": "div at 17,152"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "prop": "box",
+      "mockup": "358x51",
+      "built": "246x18"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "16,729",
+      "built": "16,772"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "position",
+      "mockup": "0,781",
+      "built": "0,837"
+    },
+    {
+      "kind": "style",
+      "text": "Record",
+      "prop": "weight",
+      "mockup": "500",
+      "built": "600"
+    },
+    {
+      "kind": "style",
+      "text": "Record",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(22, 63, 120)"
+    },
+    {
+      "kind": "style",
+      "text": "Record",
+      "prop": "position",
+      "mockup": "130,781",
+      "built": "130,837"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "weight",
+      "mockup": "600",
+      "built": "500"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "color",
+      "mockup": "rgb(22, 63, 120)",
+      "built": "rgb(90, 100, 115)"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "position",
+      "mockup": "260,781",
+      "built": "260,837"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 318,12"
+    },
+    {
+      "kind": "extra",
+      "text": "Record a time entry",
+      "built": "h1 at 16,80"
+    },
+    {
+      "kind": "extra",
+      "text": "Nothing to record yet",
+      "built": "h2 at 113,268"
+    },
+    {
+      "kind": "extra",
+      "text": "Recording time entries is not available yet.",
+      "built": "p at 65,302"
+    },
+    {
+      "kind": "extra",
+      "text": "Time entries is for recording and reviewing hours worked.",
+      "built": "span at 16,798"
+    }
+  ]
+}

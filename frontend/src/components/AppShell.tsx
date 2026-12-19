@@ -6,6 +6,8 @@ import { NavLink, Outlet } from "react-router";
 
 import { useSignIn } from "../auth/session";
 
+const APP_NAME = "Time entries";
+
 const NAV_ITEMS = [
   {
     to: "/",
@@ -61,7 +63,7 @@ const strokeIcon = {
  */
 export function AppShell() {
   const signIn = useSignIn();
-  const appName = document.title;
+  const appName = APP_NAME;
   return (
     <Box
       sx={(theme) => ({
@@ -229,16 +231,32 @@ export function AppShell() {
           },
         })}
       >
-        <Button component={NavLink} to="/account" size="small" color="inherit">
+        <Button
+          component={NavLink}
+          to="/account"
+          size="small"
+          color="inherit"
+          sx={{ textTransform: "none" }}
+        >
           Account
         </Button>
         {signIn.enabled && signIn.isSignedIn && (
-          <Button size="small" color="inherit" onClick={signIn.signOut}>
+          <Button
+            size="small"
+            color="inherit"
+            sx={{ textTransform: "none" }}
+            onClick={signIn.signOut}
+          >
             Sign out
           </Button>
         )}
         {signIn.enabled && !signIn.isSignedIn && !signIn.isLoading && (
-          <Button size="small" variant="contained" onClick={signIn.signIn}>
+          <Button
+            size="small"
+            variant="contained"
+            sx={{ textTransform: "none" }}
+            onClick={signIn.signIn}
+          >
             Sign in
           </Button>
         )}

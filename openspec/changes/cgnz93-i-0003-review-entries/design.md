@@ -1,11 +1,17 @@
 ## Components
 
-- Backend `entry` package: `EntryController` with `GET /api/entries?scope=mine|all&page&size&sort` (default sort date descending; `scope=all` requires `hasRole('Admin')`, otherwise 403), `GET /api/entries/daily-totals` (own totals), `GET /api/holidays?year=` (backend proxy to holidays.v3), `POST /api/weeks/{weekStart}/lock` (`hasRole('Admin')`).
-- `DailyTotalRepository` reads a read-only entity mapped to the view `daily_totals`.
-- `WeekLockService` calls the stored procedure `lock_week` through a JPA `@NamedStoredProcedureQuery`.
-- `HolidaysClient` in `integration/`, Spring `RestClient`, address from `VORTEX_INTERFACE_URL_HOLIDAYS_V3`, with a timeout under 10 s. On any failure it logs a warning and returns an empty list.
+- Security: one `SecurityFilterChain` in `config/SecurityConfig.java` denies by default (`anyRequest().authenticated()`), with a named public list of `/actuator/health/**` and the OpenAPI paths only. Endpoint roles are enforced with `@PreAuthorize`; a request without a valid token gets 401, one without the role gets 403. Roles per endpoint: `GET /api/entries` with `scope=mine`, `GET /api/entries/daily-totals` and `GET /api/holidays` need `hasAnyRole('Admin','Reader')`; `GET /api/entries?scope=all` and `POST /api/weeks/{weekStart}/lock` need `hasRole('Admin')`.
+- Backend `entry` package: `EntryController` with:
+  - `GET /api/entries?scope=mine|all&page&size&sort`. `size` defaults to 20 with a maximum of 100. `sort` is `entryDate` or `hours`, with `asc` or `desc` (default `entryDate,desc`); any other field is refused with a 400 problem detail. The sort is mapped from this fixed set to entity properties, never passed to the query as text. Every sort ends with `id` as a tiebreaker, so the order is stable. Indexes: `(owner, entry_date, id)` serves `scope=mine` by date, `(entry_date, id)` serves `scope=all` by date, `(owner, hours, id)` and `(hours, id)` serve the order by hours.
+  - `GET /api/entries/daily-totals?from&to&page&size`. `from` and `to` are required dates, the window is at most 31 days, `size` defaults to 31 with a maximum of 100. It returns the caller's own totals ordered by `entry_date` then `id`, served by the index `(owner, entry_date)` on the entry table behind the view.
+  - `GET /api/holidays?year=` (backend proxy to holidays.v3). It returns the public holidays of one year for the default country, at most 100 items, so it is bounded by its single-year parameter and needs no paging.
+  - `POST /api/weeks/{weekStart}/lock`, Admin only.
+- Validation: every request parameter and path variable is validated with Jakarta Bean Validation before business logic runs: `scope` is an enum, `page` is at least 0, `size` is 1 to 100, `sort` is from the fixed set, `from` and `to` are ISO dates with `from` not after `to` and a window of at most 31 days, `year` is an integer in a stated range, `weekStart` is an ISO date that is the first day of a week. A violation is refused with a 400 problem detail (RFC 9457) carrying the request identifier.
+- `DailyTotalRepository` reads a read-only entity mapped to the view `daily_totals`; all its queries use bound parameters.
+- `WeekLockService` calls the stored procedure `lock_week` through a JPA `@NamedStoredProcedureQuery` with bound parameters.
+- `HolidaysClient` in `integration/`, Spring `RestClient`, address from `VORTEX_INTERFACE_URL_HOLIDAYS_V3`. Timeout, retry rule and error mapping are set in this one class. Timeout: 5 s to connect and 5 s to read. Retry: GET is safe to repeat, so at most 3 attempts with exponential backoff and jitter. After the last failure it logs a warning with the request identifier and returns an empty list, so the page renders without holiday marks.
 - Setting `app.holidays.default-country` supplies the country code for every user.
-- Frontend: `ReviewPage` wrapped in `RequireSignIn`; MUI X Data Grid (sortable, newest first), MUI X Charts bar chart with holiday marks, an Everyone's entries switch shown only when the token carries the Admin role, a lock-week action for Admins. All calls go through `apiFetch()` with Zod schemas and TanStack Query.
+- Frontend: `ReviewPage` wrapped in `RequireSignIn`; MUI X Data Grid with server-side paging and sorting (sortable by date and hours, newest first), MUI X Charts bar chart with holiday marks over the requested date window, an Everyone's entries switch shown only when the token carries the Admin role, a lock-week action for Admins. All calls go through `apiFetch()` with Zod schemas and TanStack Query.
 
 ## Data
 

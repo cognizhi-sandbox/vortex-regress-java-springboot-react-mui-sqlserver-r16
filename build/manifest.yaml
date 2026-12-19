@@ -1,0 +1,92 @@
+schemaVersion: 1
+program:
+  key: time-entries
+  title: "Time entries"
+  source: authored
+  generator: vortex-authored-spec
+  sourceRef: vortex/authored/458533af
+capabilities:
+  - slug: record-time-entry
+    title: "Record a time entry"
+    order: 1
+    dependsOn: []
+    priority: 0
+    change:
+      dir: openspec/changes/sx-record-time-entry
+      specCapabilities:
+        - record-time-entry
+    canvas:
+      problem: "People need to record the hours they worked on a date, with a short note. A Reader records and sees their own entries; an Admin also reviews everyone's entries and locks a week. Saving must be quick (within one second), tell the outside Notification service, and be observable (health, a saved-entries counter, one log line per save)."
+      solution: "A form (Date, Hours, Note, Save) checked in the browser and on the server, with entries stored in SQL Server 2022 and the note tidied by the database. Saves into a locked week are refused, every save notifies the Notification service (notification.v1), every endpoint needs a signed-in Admin or Reader, and the application exposes Actuator health, a Prometheus saved-entries counter and one log line per save."
+      userStories:
+        - "As a signed-in user, I want to record the hours I worked on a date with a short note, so that my time is on record."
+        - "As a signed-in user, I want the form and the server to reject impossible hours or a future date, so that my entries are valid."
+        - "As an operator, I want health, a saved-entries counter and a log line per save, so that I can observe the application."
+      acceptanceCriteria:
+        - "Signed-in access — Request without a token: the answer is 401"
+        - "Signed-in access — Role not Admin or Reader: the answer is 403"
+        - "Save latency — Save answers in time: the answer arrives within one second"
+        - "Health reporting — Health is read: the Actuator health endpoint reports the application's health"
+        - "Saved-entries counter — Counter increases: the Prometheus output shows N+1 after a save"
+        - "Log line per save — One line per save: exactly one log line is written for that save"
+        - "Role-scoped access — Reader asks for everyone's entries: the server refuses with 403"
+        - "Role-scoped access — Admin views everyone's entries: all users' entries are returned"
+        - "Note tidied by the database — Spaces tidied: the stored note is \"worked on report\""
+        - "Entry storage — Entry stored with owner: a row holds the owner, date, hours, note and created time"
+        - "Server-side rule check — Hours out of range: it is rejected with a message naming the hours rule"
+        - "Server-side rule check — Future date: it is rejected with a message naming the date rule"
+        - "Several entries per day — Second entry same date: both entries are stored"
+        - "Entry form — Form shown: fields Date, Hours and Note and a Save button are shown"
+        - "Browser-side check — Invalid form not sent: an error is shown and no request is sent"
+        - "Locked week refused — Save into locked week: it is rejected with a message saying the week is locked and nothing is stored"
+        - "Notification failure tolerated — Notification service down: the entry stays saved and the failure is logged"
+        - "Notify on save — Notification sent: POST /v1/notifications is called once"
+      outOfScope:
+        - "Reviewing entries in a table or chart, and locking a week (the review-entries capability)."
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-ffec1e1d-24c59fee-001, IV-ffec1e1d-32370829-001, IV-ffec1e1d-32370829-002, IV-ffec1e1d-32370829-003, IV-ffec1e1d-32370829-004, IV-ffec1e1d-3affe2cd-001, IV-ffec1e1d-75fd261e-001, IV-ffec1e1d-75fd261e-002, IV-ffec1e1d-7c4a925c-001, IV-ffec1e1d-7c4a925c-002, IV-ffec1e1d-f773ea4f-001, IV-ffec1e1d-f773ea4f-002, IV-ffec1e1d-f773ea4f-003, IV-ffec1e1d-f773ea4f-004, IV-ffec1e1d-ff347aec-001]
+      reviewedBy: null
+      reviewedAt: null
+  - slug: review-entries
+    title: "Review entries"
+    order: 2
+    dependsOn: [record-time-entry]
+    priority: 0
+    change:
+      dir: openspec/changes/sx-review-entries
+      specCapabilities:
+        - review-entries
+    canvas:
+      problem: "People who record time entries need to look back at them. A user sees their own entries, newest first, in a sortable table and a chart of total hours per day that marks public holidays of the user's country. An Admin can also review everyone's entries and lock a week so that no entry dated in it can be added or changed."
+      solution: "A sortable table of the user's entries, a chart of total hours per day read from a database view, public holiday marks from the Holidays service (holidays.v3) for one configured default country, an Everyone's entries control for Admins only, and a week lock done by a SQL Server stored procedure the application calls."
+      userStories:
+        - "As a signed-in user, I want to see my own entries newest first in a sortable table, so that I can look back at my time."
+        - "As a signed-in user, I want a chart of total hours per day with public holidays marked, so that I can see my pattern of work."
+        - "As an Admin, I want to switch the table to everyone's entries, so that I can review all time."
+        - "As an Admin, I want to lock a week, so that no entry dated in it can be added or changed."
+      acceptanceCriteria:
+        - "Everyone's entries control — Admin switches to everyone's entries: the table shows all users' entries"
+        - "Everyone's entries control — Reader is not offered the control: no Everyone's entries control is shown"
+        - "Everyone's entries control — Server refuses a Reader: the server answers 403"
+        - "Own entries table — Default order: only the user's entries are shown, newest first"
+        - "Own entries table — Sorting: the rows are reordered by hours"
+        - "Daily hours chart — Totals per day: the chart shows 7 hours for that date, as returned by the view"
+        - "Public holidays on the chart — Holiday marked: that date is marked as a public holiday"
+        - "Default country for holidays — Configured country used: the request to the Holidays service uses that country code"
+        - "Holidays service unavailable — Service down: the chart shows the daily totals with no holiday marks and a log line records the failure"
+        - "Admin locks a week — Entry in a locked week: the change is refused"
+        - "Admin locks a week — Reader cannot lock: the server answers 403 and nothing is locked"
+        - "Week lock by stored procedure — Lock stored: a locked week row holds the week start, the Admin and the lock time"
+      outOfScope:
+        - "Recording a time entry (the record-time-entry capability)."
+        - "Choosing a country per user; one configured default country is used."
+      risksAssumptions: []
+      techStack: []
+      affectedCode: []
+    evidence:
+      irRefs: [IV-ffec1e1d-3affe2cd-002, IV-ffec1e1d-6f4e277f-001, IV-ffec1e1d-6f4e277f-002, IV-ffec1e1d-6f4e277f-003, IV-ffec1e1d-6f4e277f-004, IV-ffec1e1d-6f4e277f-005, IV-ffec1e1d-6f4e277f-006, IV-ffec1e1d-75fd261e-003]
+      reviewedBy: null
+      reviewedAt: null

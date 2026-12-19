@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 
@@ -24,6 +24,25 @@ function shell() {
 }
 
 describe("AppShell", () => {
+  it("[CGNZ93-C-0003] renders the page inside the header, navigation and footer", () => {
+    signIn.state = { ...signIn.state, enabled: true, isSignedIn: false, isLoading: false };
+    shell();
+    const main = screen.getByRole("main");
+    expect(within(main).getByText("Home page")).toBeDefined();
+    expect(screen.getByRole("banner")).toBeDefined();
+    expect(screen.getByRole("contentinfo")).toBeDefined();
+    const nav = screen.getByRole("navigation");
+    expect(main.contains(nav)).toBe(false);
+    expect(within(nav).getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/");
+    expect(within(nav).getByRole("link", { name: "Record a time entry" })).toBeDefined();
+    expect(within(nav).getByRole("link", { name: "Review entries" })).toBeDefined();
+  });
+
+  it("[CGNZ93-C-0002] marks the current page in the navigation", () => {
+    shell();
+    expect(screen.getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBe("page");
+  });
+
   it("offers the provider when there is no session", async () => {
     signIn.state = { ...signIn.state, enabled: true, isSignedIn: false, isLoading: false };
     shell();

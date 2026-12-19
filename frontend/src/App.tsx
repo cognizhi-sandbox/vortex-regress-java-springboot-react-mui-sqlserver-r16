@@ -7,7 +7,9 @@ import { SignInProvider } from "./auth/session";
 import { AppShell } from "./components/AppShell";
 import { retryUnlessRefused, type AuthConfig } from "./lib/api";
 import { AccountPage } from "./pages/AccountPage";
-import { HomePage } from "./pages/HomePage";
+import { LandingPage } from "./pages/LandingPage";
+import { RecordPage } from "./pages/RecordPage";
+import { ReviewPage } from "./pages/ReviewPage";
 import { theme } from "./theme";
 
 const queryClient = new QueryClient({
@@ -19,7 +21,9 @@ const router = createBrowserRouter(
     {
       element: <AppShell />,
       children: [
-        { path: "/", element: <HomePage /> },
+        { path: "/", element: <LandingPage /> },
+        { path: "/record", element: <RecordPage /> },
+        { path: "/review", element: <ReviewPage /> },
         { path: "/account", element: <AccountPage /> },
       ],
     },

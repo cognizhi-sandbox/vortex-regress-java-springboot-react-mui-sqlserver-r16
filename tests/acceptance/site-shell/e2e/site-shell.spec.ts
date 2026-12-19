@@ -60,6 +60,45 @@ test("[CGNZ93-C-0002] the global navigation with a Home link is on every page", 
 
 const isApiData = (url: URL) => url.pathname.includes("/api/") && !/auth-config|\/me$/.test(url.pathname);
 
+// case: CGNZ93-C-0003@v1
+test("[CGNZ93-C-0003] page content renders inside the shared header, navigation and footer", async ({
+  page,
+}) => {
+  await signIn(page);
+  await page.goto("/");
+  const header = page.getByRole("banner");
+  const nav = page.getByRole("navigation").first();
+  const footer = page.getByRole("contentinfo");
+  const main = page.getByRole("main");
+  await expect(header).toBeVisible();
+  await expect(nav).toBeVisible();
+  await expect(footer).toBeVisible();
+  await expect(main).toBeVisible();
+  await expect(main.getByRole("heading").first()).toBeVisible();
+
+  // The page content is in main; the header, navigation and footer are outside it.
+  await expect(main.getByRole("banner")).toHaveCount(0);
+  await expect(main.getByRole("navigation")).toHaveCount(0);
+  await expect(main.getByRole("contentinfo")).toHaveCount(0);
+
+  // Header and navigation come before the content, the footer after it.
+  const order = await page.evaluate(() => {
+    const q = (s: string) => document.querySelector(s) as Element;
+    const header = q('header, [role="banner"]');
+    const nav = q('nav, [role="navigation"]');
+    const main = q('main, [role="main"]');
+    const footer = q('footer, [role="contentinfo"]');
+    const follows = (a: Element, b: Element) =>
+      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return {
+      header: follows(header, main),
+      nav: follows(nav, main),
+      footer: follows(main, footer),
+    };
+  });
+  expect(order).toEqual({ header: true, nav: true, footer: true });
+});
+
 // case: CGNZ93-C-0004@v1
 test("[CGNZ93-C-0004] a page with no data renders the shared empty frame", async ({ page }) => {
   await signIn(page);

@@ -23,8 +23,8 @@
 ## Rules this capability touches
 
 - ACC-001/ACC-002: all endpoints need sign-in; roles are checked on the server.
-- ACC-003: a save writes an audit record (who, what, when), in the entry's owner and created time plus the log line.
-- API-103: one problem-details error shape. API-106/ARC-105/AVL-002: timeout and error mapping set once in `NotificationClient`.
+- ACC-003, SEC-112: every insert, update and delete on the time entry table writes one row to an append-only `time_entry_audit` table with the user, the action (INSERT, UPDATE or DELETE), the changed values (old and new) and the time. The row is written by a database trigger on the time entry table, so no code path in the application can skip it. Hand-over of the user: at the start of each transaction the service sets SQL Server `SESSION_CONTEXT` key `audit_user` to the token subject; the trigger reads it and rolls back the write with an error when it is not set. The application's database account has INSERT and SELECT only on `time_entry_audit` (no UPDATE, DELETE or TRUNCATE, and no right to alter or disable the trigger), so it cannot alter or delete the trail; the schema is changed by a separate release-step account. The service also writes one structured log line per change (user subject, action, entry id, no personal data) to standard output, the log stream of the hosting platform. The table and trigger live in `db/objects.sql` and are versioned with the code.
+- API-103: one problem-details error shape. API-106/ARC-105/AVL-002: timeout and error mapping set once in `NotificationClient`. `NotificationClient` makes no retry: POST /v1/notifications is not safe to repeat without an idempotency key, so a failure or timeout is mapped to one error and logged once, and the time entry save is not rolled back. The call is made after the save transaction commits, never inside it. The timeout is 5 s for connect and read, within the 10 s maximum.
 - AVL-004/OBS: health and Prometheus metrics via Actuator. DATA-102: schema and objects versioned in the repository.
 
 ## Target design

@@ -34,6 +34,16 @@ test.describe("holidays.v3 GET /api/v3/PublicHolidays/{year}/{countryCode}", () 
 
   test("404 for an unknown country", async ({ request }) => {
     const res = await request.get(`${base}/api/v3/PublicHolidays/2026/ZZ`);
-    expect([200, 404]).toContain(res.status());
+    // The contract declares 404 "Unknown country." with no body schema, so the status is the check;
+    // the refusal must not carry a holiday list.
+    expect(res.status()).toBe(404);
+    const text = await res.text();
+    let parsed: unknown = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      // a non-JSON or empty body is allowed: the contract declares none
+    }
+    expect(Array.isArray(parsed)).toBe(false);
   });
 });

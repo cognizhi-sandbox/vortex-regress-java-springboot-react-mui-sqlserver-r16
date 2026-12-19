@@ -7,10 +7,10 @@
 
 ## Data
 
-- Entity `TimeEntry`: owner, entry date, hours (decimal), note, created at. Several entries per date are allowed (no unique key on owner and date).
+- Entity `TimeEntry`: owner, entry date, hours (decimal), note, created at, and a client-generated entry id (UUID, sent by the client in the create request). The entry id is unique per owner (unique key on owner and entry id). Several entries per date are allowed (no unique key on owner and date). A create request that repeats an entry id for the same owner changes nothing and returns the entry already stored, so the request can be repeated safely with the same key.
 - Entity `LockedWeek`: week start, locked by, locked at; read here to refuse saves dated in a locked week (created by the review capability's lock procedure).
-- Note tidying is done by the database: an `INSTEAD OF`/`AFTER INSERT, UPDATE` trigger in `db/objects.sql` trims both ends and collapses runs of spaces, so every write path stores the same note.
-- `db/schema.sql` regenerated with `regenerate-schema` and committed.
+- Note tidying is a business rule held in `TimeEntryService`, not in the database and not in the controller: it trims both ends and collapses runs of spaces before the entry is saved. Every write path goes through the service, so every write path stores the same note, and a plain JUnit test covers the rule without a running server. No trigger in `db/objects.sql` tidies the note.
+- Structure changes are versioned in the repository: `db/schema.sql` is regenerated with `regenerate-schema` and committed with the entity change (the entry id column and its unique key included). A release step in the pipeline applies `db/schema.sql` and `db/objects.sql` to the data store before the new code serves; nobody applies them by hand and the serving code does not migrate (`ddl-auto` stays `validate`).
 
 ## Interfaces
 

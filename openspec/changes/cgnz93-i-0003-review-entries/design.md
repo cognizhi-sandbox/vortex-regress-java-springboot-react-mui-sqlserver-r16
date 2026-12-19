@@ -27,3 +27,30 @@
 - API-104: entry list is paged with a maximum page size.
 - API-106, AVL-002, ARC-105: Holidays timeout and error mapping set once in `HolidaysClient`.
 - DATA-102: view and procedure are committed in `db/objects.sql`.
+
+## Target design
+
+### Components
+
+- Backend `entry` package: `EntryController` serves `GET /api/entries` (scope mine or all, paged with a maximum page size, newest first by default; scope all requires `hasRole('Admin')`, else 403), `GET /api/entries/daily-totals`, `GET /api/holidays` and `POST /api/weeks/{weekStart}/lock` (`hasRole('Admin')`).
+- `DailyTotalRepository` reads a read-only entity mapped to the database view of total hours per day per user.
+- `WeekLockService` calls the lock stored procedure through a JPA named stored procedure query.
+- `HolidaysClient` (Spring `RestClient`, address `VORTEX_INTERFACE_URL_HOLIDAYS_V3`, timeout under 10 s) returns an empty list and logs a warning on any failure; the country is the one configured setting `app.holidays.default-country`.
+- Frontend: `ReviewPage` inside `RequireSignIn`, with a MUI X Data Grid (sortable, newest first), a MUI X Charts bar chart of hours per day with holiday marks, an Everyone's entries control shown only to an Admin, and a lock-week action for Admins; calls go through `apiFetch()` with Zod schemas and TanStack Query.
+
+### Data
+
+- `locked_week` (week start primary key, locked by, locked at) as a JPA entity.
+- View `daily_totals` (user, entry date, total hours) and stored procedure `lock_week` in `db/objects.sql`, names qualified with `{schema}`; `db/schema.sql` regenerated.
+- The entry write path refuses a date in a locked week by reading `locked_week`.
+
+### Interfaces
+
+- Consumed: `holidays.v3` (Holidays), `GET /api/v3/PublicHolidays/{year}/{countryCode}`.
+- Provided: the endpoints above; errors are RFC 9457 problem details.
+- Roles Admin and Reader come from the `roles` claim and are enforced on the server with `@PreAuthorize`.
+
+### Stack choices
+
+- Spring Boot 4.2.0, Spring Security 7.2.0, Spring Data JPA 4.2.0 with Hibernate ORM 7.4.15.Final, SQL Server 2022 (view and stored procedure), Spring RestClient 7.1.0, WireMock 3.13.2.
+- React 19.3.1, MUI 9.6.0, MUI X Data Grid 9.19.0, MUI X Charts 9.19.0, TanStack Query 5.108.7, Zod 4.6.7.

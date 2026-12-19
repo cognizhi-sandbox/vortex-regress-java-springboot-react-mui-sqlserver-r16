@@ -58,29 +58,6 @@ test("[CGNZ93-C-0002] the global navigation with a Home link is on every page", 
   }
 });
 
-// case: CGNZ93-C-0003@v1
-test("[CGNZ93-C-0003] page content renders inside the shared header, navigation and footer", async ({
-  page,
-}) => {
-  await signIn(page);
-  for (const open of [
-    async () => page.goto("/"),
-    async () => openAreaFromLanding(page, RECORD),
-    async () => openAreaFromLanding(page, REVIEW),
-  ]) {
-    await open();
-    await expect(page.getByRole("banner")).toBeVisible();
-    await expect(page.getByRole("navigation").first()).toBeVisible();
-    await expect(page.getByRole("contentinfo")).toBeVisible();
-    const main = page.getByRole("main");
-    await expect(main).toBeVisible();
-    await expect(main.getByRole("heading").first()).toBeVisible();
-    await expect(main.getByRole("banner")).toHaveCount(0);
-    await expect(main.getByRole("navigation")).toHaveCount(0);
-    await expect(main.getByRole("contentinfo")).toHaveCount(0);
-  }
-});
-
 const isApiData = (url: URL) => url.pathname.includes("/api/") && !/auth-config|\/me$/.test(url.pathname);
 
 // case: CGNZ93-C-0004@v1

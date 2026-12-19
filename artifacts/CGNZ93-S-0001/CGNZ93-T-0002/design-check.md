@@ -1,6 +1,6 @@
 ---
 ticket: CGNZ93-T-0002
-mockups: [CGNZ93-MCK-1, CGNZ93-MCK-2, CGNZ93-MCK-3, CGNZ93-MCK-4, CGNZ93-MCK-5, CGNZ93-MCK-6]
+mockups: [CGNZ93-MCK-1, CGNZ93-MCK-2, CGNZ93-MCK-3, CGNZ93-MCK-4, CGNZ93-MCK-5, CGNZ93-MCK-6, CGNZ93-MCK-7, CGNZ93-MCK-8]
 ---
 # Design check
 
@@ -40,4 +40,13 @@ Measured: 1.3% of pixels differ, 14 differences. Differences left: see common li
 ![mockup](design-check/CGNZ93-MCK-6-mockup.png) ![built](design-check/CGNZ93-MCK-6-built.png) ![diff](design-check/CGNZ93-MCK-6-diff.png)
 Measured: 10.4% of pixels differ, 20 differences. Differences left: see common list.
 
-Error-state mockups (MCK-7, MCK-8) are not measured: ErrorFrame is a shared component with no route that shows it until a data page uses it; it is built to the mockup and unit-tested.
+## CGNZ93-MCK-7 · Error state (ErrorFrame shown on /review, temporarily, 1440)
+![mockup](design-check/CGNZ93-MCK-7-mockup.png) ![built](design-check/CGNZ93-MCK-7-built.png) ![diff](design-check/CGNZ93-MCK-7-diff.png)
+Measured: 1.5% of pixels differ, 17 differences (first run: 18, "TRY AGAIN" fixed by the button token `textTransform: none`).
+Differences left: common list above; title "We couldn't load this page" vs "We couldn't load your entries" (the fixed ErrorFrame contract has no title, so it is generic); the request ID line is not built (ErrorFrame({message?, onRetry}) carries none and no request ID exists yet).
+
+## CGNZ93-MCK-8 · Error state (390)
+![mockup](design-check/CGNZ93-MCK-8-mockup.png) ![built](design-check/CGNZ93-MCK-8-built.png) ![diff](design-check/CGNZ93-MCK-8-diff.png)
+Measured: 10.8% of pixels differ, 22 differences. Differences left: as MCK-7 and the mobile list above.
+
+Tokens also changed: `button` textTransform none. The error frame was measured by rendering it on /review temporarily; that change is not committed.

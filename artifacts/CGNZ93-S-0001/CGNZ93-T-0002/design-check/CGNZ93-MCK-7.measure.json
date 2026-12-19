@@ -1,0 +1,125 @@
+{
+  "key": "CGNZ93-MCK-7",
+  "mockup": "artifacts/CGNZ93-S-0001/design/default-error-state.html",
+  "url": "http://localhost:5190/review",
+  "width": 1440,
+  "at": "2026-12-19T15:57:46.958Z",
+  "pixelDifference": 0.0146,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "239x64",
+      "built": "125x28"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "position",
+      "mockup": "0,0",
+      "built": "20,18"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "span at 12,854"
+    },
+    {
+      "kind": "missing",
+      "text": "Dana Whitfield",
+      "mockup": "div at 54,851"
+    },
+    {
+      "kind": "missing",
+      "text": "Admin",
+      "mockup": "span at 54,870"
+    },
+    {
+      "kind": "missing",
+      "text": "Sign out",
+      "mockup": "button at 191,852"
+    },
+    {
+      "kind": "style",
+      "text": "Your entries, newest first, with total hours per day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "We couldn't load your entries",
+      "mockup": "h2 at 725,233"
+    },
+    {
+      "kind": "style",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "prop": "box",
+      "mockup": "420x42",
+      "built": "440x42"
+    },
+    {
+      "kind": "style",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "prop": "position",
+      "mockup": "630,266",
+      "built": "620,271"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "box",
+      "mockup": "117x36",
+      "built": "87x37"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "782,328",
+      "built": "797,333"
+    },
+    {
+      "kind": "missing",
+      "text": "If it keeps happening, quote request ID c3f1a9e2-7b4d-4e0a-9d61-58e2b7a01f3c",
+      "mockup": "div at 726,384"
+    },
+    {
+      "kind": "missing",
+      "text": "c3f1a9e2-7b4d-4e0a-9d61-58e2b7a01f3c",
+      "mockup": "span at 726,401"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 12,857"
+    },
+    {
+      "kind": "extra",
+      "text": "We couldn't load this page",
+      "built": "h2 at 735,237"
+    }
+  ]
+}

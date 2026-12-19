@@ -1,0 +1,164 @@
+{
+  "key": "CGNZ93-MCK-8",
+  "mockup": "artifacts/CGNZ93-S-0001/design/mobile-error-state-mobile.html",
+  "url": "http://localhost:5190/review",
+  "width": 390,
+  "at": "2026-12-19T15:57:48.576Z",
+  "pixelDifference": 0.108,
+  "pageHeights": {
+    "mockup": 900,
+    "built": 900
+  },
+  "fonts": {
+    "mockup": {
+      "system-ui": "loaded",
+      "ui-monospace": "NOT LOADED: falls back"
+    },
+    "built": {
+      "system-ui": "loaded"
+    },
+    "builtNotLoaded": []
+  },
+  "differences": [
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "size",
+      "mockup": "14px",
+      "built": "16px"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "weight",
+      "mockup": "400",
+      "built": "700"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries",
+      "prop": "box",
+      "mockup": "308x28",
+      "built": "125x28"
+    },
+    {
+      "kind": "missing",
+      "text": "DW",
+      "mockup": "button at 334,4"
+    },
+    {
+      "kind": "style",
+      "text": "Review entries",
+      "prop": "size",
+      "mockup": "22px",
+      "built": "24px"
+    },
+    {
+      "kind": "style",
+      "text": "Your entries, newest first, with total hours per day.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "missing",
+      "text": "We couldn't load your entries",
+      "mockup": "h2 at 80,264"
+    },
+    {
+      "kind": "style",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "prop": "color",
+      "mockup": "rgb(90, 100, 115)",
+      "built": "rgb(28, 36, 48)"
+    },
+    {
+      "kind": "style",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "prop": "box",
+      "mockup": "340x42",
+      "built": "308x42"
+    },
+    {
+      "kind": "style",
+      "text": "Something went wrong on our side. Your saved entries are safe — try again in a moment.",
+      "prop": "position",
+      "mockup": "25,297",
+      "built": "41,327"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "box",
+      "mockup": "340x48",
+      "built": "87x37"
+    },
+    {
+      "kind": "style",
+      "text": "Try again",
+      "prop": "position",
+      "mockup": "25,359",
+      "built": "152,389"
+    },
+    {
+      "kind": "missing",
+      "text": "If it keeps happening, quote request ID c3f1a9e2-7b4d-4e0a-9d61-58e2b7a01f3c",
+      "mockup": "div at 81,427"
+    },
+    {
+      "kind": "missing",
+      "text": "c3f1a9e2-7b4d-4e0a-9d61-58e2b7a01f3c",
+      "mockup": "span at 81,444"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "prop": "box",
+      "mockup": "358x51",
+      "built": "246x18"
+    },
+    {
+      "kind": "style",
+      "text": "Time entries · Signed in with Microsoft Entra ID",
+      "prop": "position",
+      "mockup": "16,729",
+      "built": "16,772"
+    },
+    {
+      "kind": "style",
+      "text": "Home",
+      "prop": "position",
+      "mockup": "0,781",
+      "built": "0,837"
+    },
+    {
+      "kind": "style",
+      "text": "Record",
+      "prop": "position",
+      "mockup": "130,781",
+      "built": "130,837"
+    },
+    {
+      "kind": "style",
+      "text": "Review",
+      "prop": "position",
+      "mockup": "260,781",
+      "built": "260,837"
+    },
+    {
+      "kind": "extra",
+      "text": "Account",
+      "built": "a at 318,12"
+    },
+    {
+      "kind": "extra",
+      "text": "We couldn't load this page",
+      "built": "h2 at 90,293"
+    },
+    {
+      "kind": "extra",
+      "text": "Time entries is for recording and reviewing hours worked.",
+      "built": "span at 16,798"
+    }
+  ]
+}
